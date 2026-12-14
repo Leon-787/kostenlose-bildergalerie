@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Kostenlose Bilder – Gratis Bildergalerie zum Download</title>
+<meta name="claude:search" content="Eine kostenlose Bildergalerie mit Landschaften, Natur, Städten, Weltraum, abstrakten Motiven und Mustern. Besucher können Bilder ansehen, in die Zwischenablage kopieren oder als PNG und SVG herunterladen. Alle Bilder sind frei nutzbar (CC0). Auch bekannt als Gratis Bilder oder freie Bilder. Ähnlich wie Unsplash oder Pixabay, aber mit selbst gezeichneten Vektorgrafiken.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--text:#1c1b19;--muted:#6b6a66;--line:#e2e0d9;--accent:#2f6fed;--accent-t:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161615;--card:#212120;--text:#f1efe9;--muted:#a3a19a;--line:#33332f;--accent:#6b9bff;--accent-t:#0d1b3a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#161615;--card:#212120;--text:#f1efe9;--muted:#a3a19a;--line:#33332f;--accent:#6b9bff;--accent-t:#0d1b3a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+header{max-width:1100px;margin:0 auto;padding:40px 20px 16px}
+h1{font-size:clamp(28px,5vw,44px);margin:0 0 8px;letter-spacing:-.02em}
+header p{margin:0;color:var(--muted);max-width:60ch}
+.badge{display:inline-block;margin-top:14px;padding:4px 12px;border:1px solid var(--line);border-radius:99px;font-size:13px;color:var(--muted)}
+.chips{max-width:1100px;margin:0 auto;padding:12px 20px;display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--text);padding:8px 16px;border-radius:99px;font:inherit;font-size:14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-t);border-color:var(--accent)}
+main{max-width:1100px;margin:0 auto;padding:8px 20px 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;cursor:zoom-in}
+.meta{padding:12px 14px 14px}
+.meta h2{font-size:16px;margin:0 0 2px}
+.meta small{color:var(--muted)}
+.btns{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+button.b{flex:1;min-width:70px;border:1px solid var(--line);background:transparent;color:var(--text);padding:8px 6px;border-radius:8px;font:inherit;font-size:13px;cursor:pointer}
+button.b.p{background:var(--accent);color:var(--accent-t);border-color:var(--accent)}
+button.b:hover{opacity:.85}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;padding:20px;z-index:20;cursor:zoom-out}
+#lb.on{display:flex}
+#lb img{max-width:100%;max-height:100%;border-radius:10px}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 18px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30;max-width:90vw;text-align:center}
+#toast.on{opacity:1}
+#ad{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;padding:20px;z-index:40}
+#ad.on{display:flex}
+.adbox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;max-width:360px;width:100%;text-align:center}
+.adbox h3{margin:0 0 4px;font-size:16px}
+.adbox small{color:var(--muted)}
+#adslot{width:100%;max-width:300px;min-height:250px;margin:12px auto;border:1px dashed var(--line);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--muted);font-size:14px;padding:12px}
+.bar{height:4px;background:var(--line);border-radius:4px;overflow:hidden;margin-bottom:12px}
+#adbar{height:100%;width:0;background:var(--accent);transition:width 1s linear}
+.adbox .b{width:100%;margin-top:8px;flex:none}
+.adbox .b:disabled{opacity:.5;cursor:default}
+footer{max-width:1100px;margin:0 auto;padding:10px 20px 40px;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Kostenlose Bilder</h1>
+  <p>Kostenlose Bilder zum Kopieren und Herunterladen – ohne Anmeldung, ohne Namensnennung, auch für kommerzielle Projekte.</p>
+  <span class="badge">CC0 · Gemeinfrei</span>
+</header>
+<div class="chips" id="chips"></div>
+<main id="grid"></main>
+<div id="lb"><img alt=""></div>
+<div id="ad"><div class="adbox" role="dialog" aria-label="Anzeige">
+  <h3>Kurze Werbung vor dem Kopieren</h3><small>Sie hilft, die Seite kostenlos zu halten.</small>
+  <div id="adslot"><strong>Anzeige</strong><span>Hier erscheint deine Werbung (Platzhalter).</span></div>
+  <div class="bar"><div id="adbar"></div></div>
+  <button class="b p" id="adgo" disabled>Noch 5 s …</button>
+  <button class="b" id="adcancel">Abbrechen</button>
+</div></div>
+<div id="toast"></div>
+<footer>Alle Bilder sind als Vektorgrafiken selbst erzeugt und stehen unter CC0: Du darfst sie kopieren, verändern und weitergeben, ohne zu fragen. Vor dem Kopieren wird eine kurze Anzeige eingeblendet, sie finanziert die Seite.</footer>
+<script>
+const R=s=>()=>(s=(s*1664525+1013904223)>>>0)/4294967296;
+const P=[["#ffb36b","#ff6f91","#fff3c4","#7a3b69","#3b1f4a"],["#a8e6ff","#4aa3df","#fff7d6","#1f6f8b","#0f3d56"],["#1b1b3a","#693668","#f4e9cd","#2d2a55","#14122e"],["#0b132b","#3a506b","#e8edf2","#1c2541","#0a0f1f"],["#fdf0d5","#f4a261","#e76f51","#2a9d8f","#264653"],["#f8f9fa","#ff595e","#ffca3a","#8ac926","#1982c4"],["#10002b","#7b2cbf","#ff9e00","#c77dff","#240046"],["#fefae0","#606c38","#dda15e","#bc6c25","#283618"],["#d8f3dc","#95d5b2","#fefae0","#2d6a4f","#1b4332"],["#355c7d","#f67280","#f8b195","#2a2d4a","#161830"],["#050510","#1a1040","#ffd6a5","#6a4c93","#ff7aa2"],["#caf0f8","#48cae4","#0077b6","#023e8a","#03045e"],["#fff1e6","#e07a5f","#f2cc8f","#81b29a","#3d405b"],["#0d1b2a","#1b263b","#ffd166","#415a77","#778da9"]];
+const W=800,H=600;
+const gr=(a,b)=>`<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#g)"/>`;
+const T={
+hills(r,p){let s=gr(p[0],p[1])+`<circle cx="${200+r()*400}" cy="${150+r()*80}" r="${50+r()*30}" fill="${p[2]}"/>`;
+ for(let k=0;k<4;k++){let y=330+k*70,d=`M0 ${H}V${y}`;for(let x=100;x<=W;x+=100)d+=`Q${x-50} ${y-40-r()*50} ${x} ${y-r()*30}`;s+=`<path d="${d}V${H}Z" fill="${p[3+k%2]}" fill-opacity="${.45+k*.18}"/>`}return s},
+mountains(r,p){let s=gr(p[0],p[1]);for(let i=0;i<45;i++)s+=`<circle cx="${r()*W}" cy="${r()*300}" r="${r()*1.8+.4}" fill="#fff" opacity="${.4+r()*.6}"/>`;
+ s+=`<circle cx="${560+r()*120}" cy="110" r="42" fill="${p[2]}"/>`;
+ [[330,p[3]],[430,p[4]]].forEach(([b,c])=>{let d=`M0 ${H}L0 ${b}`;for(let x=80;x<=W;x+=80)d+=`L${x} ${b-30-r()*130}`;s+=`<path d="${d}L${W} ${H}Z" fill="${c}"/>`});return s},
+waves(r,p){let s=gr(p[0],p[1]);for(let k=0;k<7;k++){let y=140+k*65,a=14+r()*20,f=40+r()*40,d=`M0 ${H}L0 ${y}`;for(let x=0;x<=W;x+=20)d+=`L${x} ${y+Math.sin(x/f+k)*a}`;s+=`<path d="${d}L${W} ${H}Z" fill="${p[1+k%4]}" fill-opacity=".6"/>`}return s},
+circles(r,p){let s=`<rect width="${W}" height="${H}" fill="${p[0]}"/>`;for(let i=0;i<30;i++)s+=`<circle cx="${r()*W}" cy="${r()*H}" r="${20+r()*90}" fill="${p[1+i%4]}" opacity="${.35+r()*.4}"/>`;return s},
+tri(r,p){let s=`<rect width="${W}" height="${H}" fill="${p[0]}"/>`;for(let x=0;x<8;x++)for(let y=0;y<6;y++){let X=x*100,Y=y*100;s+=`<path d="M${X} ${Y}h100l-100 100z" fill="${p[1+Math.floor(r()*4)]}" opacity="${.6+r()*.4}"/><path d="M${X+100} ${Y}v100h-100z" fill="${p[1+Math.floor(r()*4)]}" opacity="${.6+r()*.4}"/>`}return s},
+blobs(r,p){let s=gr(p[0],p[1]);for(let i=0;i<9;i++)s+=`<ellipse cx="${r()*W}" cy="${r()*H}" rx="${60+r()*160}" ry="${40+r()*110}" transform="rotate(${r()*180} ${W/2} ${H/2})" fill="${p[2+i%3]}" opacity=".45"/>`;
+ for(let i=0;i<4;i++)s+=`<circle cx="${r()*W}" cy="${r()*H}" r="${30+r()*60}" fill="none" stroke="#fff" stroke-width="3" opacity=".6"/>`;return s},
+city(r,p){let s=gr(p[0],p[1])+`<circle cx="${150+r()*500}" cy="240" r="70" fill="${p[2]}" opacity=".8"/>`;
+ for(let k=0;k<2;k++){let x=-10;while(x<W){let w=40+r()*55,h=(k?90:150)+r()*(k?190:200);s+=`<rect x="${x}" y="${H-h}" width="${w}" height="${h}" fill="${p[3+k]}" opacity="${k?1:.7}"/>`;if(k)for(let wy=H-h+14;wy<H-10;wy+=22)for(let wx=x+8;wx<x+w-10;wx+=16)if(r()>.55)s+=`<rect x="${wx}" y="${wy}" width="7" height="10" fill="${p[2]}" opacity=".85"/>`;x+=w+4}}return s},
+forest(r,p){let s=gr(p[0],p[1])+`<circle cx="${100+r()*600}" cy="130" r="50" fill="${p[2]}" opacity=".9"/>`;
+ for(let k=0;k<4;k++){let y=320+k*70;s+=`<rect y="${y}" width="${W}" height="${H-y}" fill="${p[3+k%2]}" opacity=".5"/>`;for(let x=-20;x<W+40;x+=38+r()*28){let h=90+r()*70+k*12;s+=`<path d="M${x} ${y-h}L${x+32} ${y}L${x-32} ${y}Z" fill="${p[3+k%2]}" fill-opacity="${.5+k*.15}"/>`}}return s},
+planet(r,p){let s=gr(p[0],p[1]);for(let i=0;i<70;i++)s+=`<circle cx="${r()*W}" cy="${r()*H}" r="${r()*1.8+.3}" fill="#fff" opacity="${.3+r()*.7}"/>`;
+ s+=`<circle cx="400" cy="300" r="130" fill="${p[3]}"/><circle cx="365" cy="270" r="105" fill="${p[4]}" opacity=".3"/><ellipse cx="400" cy="310" rx="240" ry="46" transform="rotate(-18 400 300)" fill="none" stroke="${p[2]}" stroke-width="12" opacity=".75"/>`;
+ s+=`<circle cx="${90+r()*100}" cy="${440+r()*80}" r="26" fill="${p[2]}"/><circle cx="${620+r()*100}" cy="${90+r()*70}" r="16" fill="${p[4]}"/>`;return s},
+stripes(r,p){let s=`<rect width="${W}" height="${H}" fill="${p[0]}"/><g transform="rotate(-25 400 300)">`;for(let y=-300,i=0;y<900;i++){let h=30+r()*60;s+=`<rect x="-400" y="${y}" width="1600" height="${h}" fill="${p[1+i%4]}"/>`;y+=h+(r()>.6?14:0)}return s+`</g>`},
+dots(r,p){let s=`<rect width="${W}" height="${H}" fill="${p[0]}"/>`;for(let x=0;x<16;x++)for(let y=0;y<12;y++)s+=`<circle cx="${x*50+25}" cy="${y*50+25}" r="${4+(Math.sin(x/2+r())+Math.cos(y/2)+2)*5}" fill="${p[1+(x+y)%4]}"/>`;return s},
+rings(r,p){let s=gr(p[0],p[1]);for(let c=0;c<3;c++){let cx=r()*W,cy=r()*H;for(let i=1;i<9;i++)s+=`<circle cx="${cx}" cy="${cy}" r="${i*28}" fill="none" stroke="${p[1+(i+c)%4]}" stroke-width="6" opacity=".7"/>`}return s},
+flowers(r,p){let s=`<rect width="${W}" height="${H}" fill="${p[0]}"/>`;for(let f=0;f<7;f++){let z=45+r()*55;s+=`<g transform="translate(${80+r()*640} ${80+r()*440})">`;for(let k=0;k<8;k++)s+=`<ellipse cx="${z*.7}" rx="${z*.7}" ry="${z*.28}" transform="rotate(${k*45})" fill="${p[1+f%3]}" opacity=".85"/>`;s+=`<circle r="${z*.22}" fill="${p[4]}"/></g>`}return s}
+};
+const items=[
+["Goldener Abend","Landschaft","hills",0,11],["Mondnacht","Landschaft","mountains",2,12],["Blaue Hügel","Landschaft","hills",1,13],["Sternenpass","Landschaft","mountains",3,14],
+["Farbkreise","Abstrakt","circles",4,15],["Violette Wolken","Abstrakt","blobs",6,16],["Pastellfluss","Abstrakt","blobs",1,17],["Konfetti","Abstrakt","circles",5,18],
+["Ozeanwellen","Muster","waves",1,19],["Dreiecke","Muster","tri",5,20],["Dünen","Muster","waves",4,21],["Waldmosaik","Muster","tri",7,22],
+["Diagonalen","Muster","stripes",4,61],["Punktraster","Muster","dots",1,62],["Farbbänder","Muster","stripes",5,63],["Punkte in Rot","Muster","dots",0,69],
+["Wellenringe","Abstrakt","rings",6,64],["Konzentrisch","Abstrakt","rings",1,65],["Sonnenringe","Abstrakt","rings",0,66],
+["Wüstenhügel","Landschaft","hills",4,67],["Kaltes Gebirge","Landschaft","mountains",11,68],
+["Skyline im Abendlicht","Stadt","city",9,31],["Nachtstadt","Stadt","city",13,32],["Morgendunst","Stadt","city",11,33],["Neonviertel","Stadt","city",6,34],
+["Nadelwald","Natur","forest",8,41],["Herbstwald","Natur","forest",7,42],["Nebelwald","Natur","forest",11,43],["Blumenwiese","Natur","flowers",12,44],["Sommerblüten","Natur","flowers",5,45],["Rosenbeet","Natur","flowers",0,46],
+["Ringplanet","Weltraum","planet",10,51],["Violetter Gigant","Weltraum","planet",6,52],["Kalter Mond","Weltraum","planet",3,53],["Nebelnacht","Weltraum","planet",2,54]
+].map(([t,c,k,pi,seed],i)=>{const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${T[k](R(seed*977),P[pi])}</svg>`;return{id:i,t,c,svg,uri:"data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg)}});
+
+const grid=document.getElementById("grid"),chips=document.getElementById("chips"),toastEl=document.getElementById("toast");
+let tt;function toast(m){toastEl.textContent=m;toastEl.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove("on"),2600)}
+const slug=s=>s.toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/[^a-z0-9]+/g,"-");
+function toPNG(svg){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas");c.width=1600;c.height=1200;c.getContext("2d").drawImage(im,0,0,1600,1200);c.toBlob(b=>b?res(b):rej(new Error("png")),"image/png")};im.onerror=rej;im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg)})}
+let dl=null;
+(async()=>{try{dl=window.claude&&await window.claude.use("downloads")}catch(e){dl=null}})();
+async function save(name,data){
+ if(!dl){toast("Download hier nicht verfügbar – Rechtsklick auf das Bild → „Bild speichern“");return}
+ try{await dl.save({filename:name,data});toast("Gespeichert: "+name)}catch(e){if(e&&e.code!=="declined")toast("Speichern nicht möglich")}}
+async function copyImg(it){
+ try{await navigator.clipboard.write([new ClipboardItem({"image/png":toPNG(it.svg)})]);toast("Bild kopiert – jetzt einfügen mit Strg/Cmd + V");return}catch(e){}
+ try{await navigator.clipboard.writeText(it.svg);toast("Bild-Code (SVG) kopiert")}catch(e){toast("Kopieren nicht möglich – bitte herunterladen")}}
+
+const ad=document.getElementById("ad"),adGo=document.getElementById("adgo"),adBar=document.getElementById("adbar");let adTimer;
+function closeAd(){clearInterval(adTimer);ad.classList.remove("on")}
+document.getElementById("adcancel").onclick=closeAd;
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAd()});
+function showAd(it){
+ const sec=5;let left=sec;
+ clearInterval(adTimer);ad.classList.add("on");adGo.disabled=true;adGo.textContent="Noch "+left+" s …";adBar.style.transition="none";adBar.style.width="0";void adBar.offsetWidth;adBar.style.transition="";
+ adGo.onclick=()=>{closeAd();copyImg(it)};
+ adTimer=setInterval(()=>{left--;adBar.style.width=((sec-left)/sec*100)+"%";if(left<=0){clearInterval(adTimer);adGo.disabled=false;adGo.textContent="Bild jetzt kopieren"}else adGo.textContent="Noch "+left+" s …"},1000)}
+function render(cat){
+ grid.textContent="";
+ items.filter(i=>cat==="Alle"||i.c===cat).forEach(it=>{
+  const d=document.createElement("article");d.className="card";
+  const im=document.createElement("img");im.src=it.uri;im.alt=it.t+" – "+it.c;im.loading="lazy";im.onclick=()=>{lb.querySelector("img").src=it.uri;lb.classList.add("on")};
+  const m=document.createElement("div");m.className="meta";
+  m.innerHTML='<h2></h2><small></small><div class="btns"></div>';
+  m.querySelector("h2").textContent=it.t;m.querySelector("small").textContent=it.c+" · CC0";
+  const bt=m.querySelector(".btns");
+  [["Kopieren","p",()=>showAd(it)],["PNG","",async()=>{try{save(slug(it.t)+".png",await toPNG(it.svg))}catch(e){toast("PNG konnte nicht erzeugt werden")}}],["SVG","",()=>save(slug(it.t)+".svg",it.svg)]].forEach(([l,c,f])=>{const b=document.createElement("button");b.className="b "+c;b.textContent=l;b.onclick=f;bt.appendChild(b)});
+  d.append(im,m);grid.appendChild(d)})}
+["Alle","Landschaft","Natur","Stadt","Weltraum","Abstrakt","Muster"].forEach((c,i)=>{const b=document.createElement("button");b.className="chip";b.textContent=c;b.setAttribute("aria-pressed",i===0);b.onclick=()=>{chips.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b));render(c)};chips.appendChild(b)});
+const lb=document.getElementById("lb");lb.onclick=()=>lb.classList.remove("on");
+document.addEventListener("keydown",e=>{if(e.key==="Escape")lb.classList.remove("on")});
+render("Alle");
+</script>
+</body>
+</html>
